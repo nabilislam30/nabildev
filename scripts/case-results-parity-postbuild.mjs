@@ -3,7 +3,6 @@ import path from 'node:path';
 
 const pages = [
   'projects/ecs-threat-composer.html',
-  'projects/immutable-aws-infrastructure.html',
   'projects/terraform-wordpress.html',
   'projects/redis-counter.html',
 ];

@@ -6,7 +6,7 @@
 <title>Page not found — Nabil Islam</title>
 <meta name="description" content="Page not found.">
 <link rel="canonical" href="https://nabildev.com/404">
-<script>(function(){var d=document.documentElement;d.classList.add('js');if(window.CSS&&CSS.supports('animation-timeline: view()'))d.classList.add('scroll-driven');try{var t=localStorage.getItem('nabil-theme');if(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))d.dataset.theme='light';var p=new URLSearchParams(location.search).get('palette');if(p!==null)sessionStorage.setItem('nabil-palette',p);p=sessionStorage.getItem('nabil-palette');if(p&&p!=='default')d.dataset.palette=p;}catch(e){}})();</script>
+<script>(function(){var d=document.documentElement;d.classList.add('js');if(window.CSS&&CSS.supports('animation-timeline: view()'))d.classList.add('scroll-driven');try{var t=localStorage.getItem('nabil-theme');if(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))d.dataset.theme='light';var q=new URLSearchParams(location.search),s=sessionStorage;if(q.has('palette')){s.removeItem('nabil-dark');s.removeItem('nabil-light');s.setItem('nabil-palette',q.get('palette'))}if(q.has('dark'))s.setItem('nabil-dark',q.get('dark'));if(q.has('light'))s.setItem('nabil-light',q.get('light'));var p=s.getItem('nabil-palette'),dk=s.getItem('nabil-dark')||p,lt=s.getItem('nabil-light')||p;if(dk&&dk!=='default')d.dataset.dark=dk;if(lt&&lt!=='default')d.dataset.light=lt;}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">

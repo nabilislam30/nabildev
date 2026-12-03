@@ -209,7 +209,7 @@
     window.addEventListener('resize', () => { resize(); if (reduce) draw(0); });
     window.addEventListener('scroll', () => { onScroll(); if (reduce) draw(0); }, { passive: true });
     window.addEventListener('pointermove', (e) => { mouseX = (e.clientX / W - 0.5) * 3; }, { passive: true });
-    new MutationObserver(() => { readColours(); if (reduce) draw(0); }).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-palette'] });
+    new MutationObserver(() => { readColours(); if (reduce) draw(0); }).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-dark', 'data-light'] });
     document.addEventListener('visibilitychange', () => {
       if (reduce) return;
       cancelAnimationFrame(raf);
