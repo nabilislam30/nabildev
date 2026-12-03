@@ -163,13 +163,16 @@ for (const file of htmlFiles) {
   const rel = path.relative(dist, file).split(path.sep).join('/');
   let html = await fs.readFile(file, 'utf8');
 
-  if (!html.includes('/assets/features.css')) {
+  // Pages built on assets/site.css are self-contained; only legacy pages
+  // (case studies, the EKS article) still need the older shared assets.
+  const legacy = !html.includes('/assets/site.css');
+  if (legacy && !html.includes('/assets/features.css')) {
     html = html.replace('</head>', `${featureCss}\n</head>`);
   }
-  if (!html.includes('/assets/ui-fixes-20260826.css')) {
+  if (legacy && !html.includes('/assets/ui-fixes-20260826.css')) {
     html = html.replace('</head>', `${uiFixCss}\n</head>`);
   }
-  if (!html.includes('/assets/features.js')) {
+  if (legacy && !html.includes('/assets/features.js')) {
     html = html.replace('</body>', `${featureJs}\n</body>`);
   }
 
