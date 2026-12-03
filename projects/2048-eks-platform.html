@@ -2,133 +2,129 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitOps platform on Amazon EKS — Nabil Islam</title>
 <meta name="description" content="2048 application platform on Amazon EKS built with Terraform, ArgoCD GitOps, GitHub Actions, ECR, HTTPS, monitoring and security scanning.">
-<title>2048 app on Amazon EKS — Nabil Islam</title>
-<script>(function(){try{var t=localStorage.getItem('nabil-theme');var light=t==='light'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);if(light)document.documentElement.dataset.theme='light';}catch(e){}})();</script>
-<link rel="canonical" href="https://nabildev.com/projects/2048-eks-platform.html">
-<link rel="stylesheet" href="../assets/styles.css">
-<link rel="stylesheet" href="../assets/eks-case-20260910.css?v=20260910-1308">
-<link rel="stylesheet" href="../assets/case-nav-20260910.css">
-<link rel="stylesheet" href="../assets/architecture-inspect-20260910.css">
-<link rel="stylesheet" href="../assets/eks-feature-pack-20260910.css">
-<link rel="stylesheet" href="../assets/eks-hierarchy-20260910.css">
-<link rel="stylesheet" href="../assets/eks-visual-architecture-20260910.css">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#052426">
+<link rel="canonical" href="https://nabildev.com/projects/2048-eks-platform">
+<script>(function(){var d=document.documentElement;d.classList.add('js');if(window.CSS&&CSS.supports('animation-timeline: view()'))d.classList.add('scroll-driven');try{var t=localStorage.getItem('nabil-theme');if(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))d.dataset.theme='light';}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20261203">
+<link rel="stylesheet" href="/assets/case.css?v=20261203">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#052426" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f0e6" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="article">
-<meta property="og:title" content="2048 app on Amazon EKS — Nabil Islam">
+<meta property="og:title" content="GitOps platform on Amazon EKS — Nabil Islam">
 <meta property="og:description" content="2048 application platform on Amazon EKS built with Terraform, ArgoCD GitOps, GitHub Actions, ECR, HTTPS, monitoring and security scanning.">
-<meta property="og:url" content="https://nabildev.com/projects/2048-eks-platform.html">
+<meta property="og:url" content="https://nabildev.com/projects/2048-eks-platform">
 <meta property="og:image" content="https://nabildev.com/assets/social-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="2048 app on Amazon EKS — Nabil Islam">
+<meta name="twitter:title" content="GitOps platform on Amazon EKS — Nabil Islam">
 <meta name="twitter:description" content="2048 application platform on Amazon EKS built with Terraform, ArgoCD GitOps, GitHub Actions, ECR, HTTPS, monitoring and security scanning.">
 <meta name="twitter:image" content="https://nabildev.com/assets/social-preview.png">
+<script src="/assets/site.js?v=20261203" defer></script>
+<script src="/assets/case.js?v=20261203" defer></script>
 </head>
-<body data-page="projects" data-case="eks">
-<div class="scroll-progress" aria-hidden="true"><span></span></div>
-<div class="pointer-light" aria-hidden="true"></div>
-<header class="nav-wrap" data-nav>
-  <div class="container">
-    <nav class="nav" aria-label="Primary navigation">
-      <a class="brand" href="../index.html" aria-label="Nabil Islam home"><span class="brand-terminal" aria-hidden="true">&gt;_</span><span>Nabil Islam</span></a>
-      <div class="nav-actions">
-        <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button>
-        <button class="command-trigger" type="button" aria-label="Open quick navigation" title="Quick navigation"><span data-command-mod>Ctrl</span><span class="command-key">K</span></button>
-        <button class="menu" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-      </div>
-      <div class="nav-links"><a href="../index.html">Home</a><a href="../projects.html" class="active">Projects</a><a href="../lab.html">Lab</a><a href="../experience.html">Experience</a><a href="../articles.html">Articles</a><a href="../about.html">About</a><a class="nav-cta" href="../contact.html">Contact</a></div>
-    </nav>
-  </div>
+<body data-page="projects">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="backdrop" aria-hidden="true"></div>
+<header class="site-header">
+  <nav class="container nav" aria-label="Main">
+    <a class="brand" href="/" aria-label="Nabil Islam, home"><span class="brand-mark">&gt;_</span>Nabil Islam</a>
+    <ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/projects" aria-current="page">Projects</a></li><li><a href="/lab">Lab</a></li><li><a href="/experience">Experience</a></li><li><a href="/articles">Articles</a></li><li><a href="/about">About</a></li></ul>
+    <div class="nav-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd data-mod-key>Ctrl K</kbd></button>
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch theme"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="btn btn-primary btn-sm" href="/contact">Contact</a>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu><a href="/">Home</a><a href="/projects" aria-current="page">Projects</a><a href="/lab">Lab</a><a href="/experience">Experience</a><a href="/articles">Articles</a><a href="/about">About</a><a href="/contact">Contact</a></div>
 </header>
-<main>
-<section class="case-hero"><div class="container">
-<a class="back-link" href="../projects.html">← Projects</a>
-<span class="kicker">Terraform · EKS · GitOps</span>
-<h1>2048 app on Amazon EKS</h1>
-<p>Built an Amazon EKS platform around a containerised 2048 application, with Terraform infrastructure, GitOps delivery, HTTPS, monitoring and security scanning.</p>
-<div class="case-meta"><span>Terraform</span><span>Amazon EKS</span><span>ArgoCD</span><span>GitHub Actions</span><span>ECR</span><span>Prometheus</span><span>Grafana</span></div>
-<div class="actions"><a class="btn btn-primary" href="https://github.com/nabilislam30/2048-eks-platform" target="_blank" rel="noopener noreferrer">View repository <span>↗</span></a><a class="btn btn-secondary" href="https://2048.nabilenv.com" target="_blank" rel="noopener noreferrer">Open application <span>↗</span></a></div>
-</div></section>
+<main id="main">
 
-<section class="case-section"><div class="container">
-<div class="eks-overview-clean"><span class="kicker">01 — Overview</span><h2>What I built.</h2><p>The goal of the project was to deploy a containerised 2048 game application on Amazon EKS. The infrastructure was provisioned with Terraform and application deployments were managed through ArgoCD using a GitOps approach. CI/CD pipelines automated security scans, Docker image builds and application release updates, while ArgoCD handled deployment to EKS. Dynamic DNS and SSL/TLS certificate management were configured for the application endpoint. Prometheus and Grafana were also configured to provide real-time visibility into application performance and infrastructure health.</p>
-<div class="eks-facts-grid reveal" aria-label="Project facts"><div class="eks-fact"><strong>2</strong><span>Availability Zones</span></div><div class="eks-fact"><strong>3</strong><span>EKS worker nodes</span></div><div class="eks-fact"><strong>GitOps</strong><span>ArgoCD reconciliation</span></div><div class="eks-fact"><strong>HTTPS</strong><span>Cloudflare DNS + ACM</span></div></div>
-</div>
-</div></section>
+<section class="case-top">
+  <div class="container">
+    <a class="back-link" href="/projects" data-intro><span aria-hidden="true">←</span> All projects</a>
+    <span class="label" data-intro style="--i:1" data-og-tech="Kubernetes · GitOps · AWS">Case study · Kubernetes · GitOps · AWS</span>
+    <h1 data-intro style="--i:2">GitOps platform on Amazon EKS</h1>
+    <p class="lead" data-intro style="--i:3">Built an Amazon EKS platform around a containerised 2048 application, with Terraform infrastructure, GitOps delivery, HTTPS, monitoring and security scanning.</p>
+    <div data-intro style="--i:4"><ul class="tags"><li>Terraform</li><li>Amazon EKS</li><li>ArgoCD</li><li>GitHub Actions</li><li>ECR</li><li>Prometheus</li><li>Grafana</li></ul></div>
+    <div class="btn-row" data-intro style="--i:5"><a class="btn btn-primary" href="https://github.com/nabilislam30/2048-eks-platform" target="_blank" rel="noopener noreferrer">Source on GitHub <span class="arrow" aria-hidden="true">↗</span></a><a class="btn" href="https://2048.nabilenv.com" target="_blank" rel="noopener noreferrer">Live app <span class="arrow" aria-hidden="true">↗</span></a></div>
+  </div>
+</section>
 
-<section class="case-section alt"><div class="container"><span class="kicker">02 — Architecture</span><h2>How the platform fits together.</h2>
-<div class="eks-visual-architecture reveal" data-eks-visual-architecture>
-  <div class="eks-arch-toolbar">
-    <div><span class="kicker">Architecture &amp; deployment flow</span><h3>Application architecture</h3><p>Switch between the live request path and the GitOps delivery path.</p></div>
-    <div class="eks-arch-controls">
-      <div class="eks-arch-tabs" role="tablist" aria-label="Architecture flow">
-        <button class="eks-arch-tab active" type="button" role="tab" aria-selected="true" data-eks-arch-tab="traffic">Application traffic</button>
-        <button class="eks-arch-tab" type="button" role="tab" aria-selected="false" data-eks-arch-tab="deployment">Deployment flow</button>
-      </div>
-      <button class="eks-arch-expand" type="button" aria-expanded="false" data-eks-arch-expand>Expand <span aria-hidden="true">↗</span></button>
+<nav class="case-nav" data-case-nav aria-label="Case study sections">
+  <div class="container"><ol><li><a href="#overview"><span>01</span>Overview</a></li><li><a href="#architecture"><span>02</span>Architecture</a></li><li><a href="#build"><span>03</span>Build</a></li><li><a href="#problems"><span>04</span>Problems</a></li><li><a href="#outcome"><span>05</span>Outcome</a></li></ol></div>
+</nav>
+
+<section class="case-section" id="overview">
+  <div class="container">
+    <div class="section-head"><span class="label" data-reveal><span class="num">01</span> Overview</span><h2 class="h2" data-reveal style="--i:1">What I built</h2></div>
+    <div class="overview">
+      <div class="prose" data-reveal><p>The goal of the project was to deploy a containerised 2048 game application on Amazon EKS. The infrastructure was provisioned with Terraform and application deployments were managed through ArgoCD using a GitOps approach. CI/CD pipelines automated security scans, Docker image builds and application release updates, while ArgoCD handled deployment to EKS. Dynamic DNS and SSL/TLS certificate management were configured for the application endpoint. Prometheus and Grafana were also configured to provide real-time visibility into application performance and infrastructure health.</p></div>
+      <ul class="facts" data-stagger><li class="fact"><strong>2</strong><span>Availability Zones</span></li><li class="fact"><strong>3</strong><span>EKS worker nodes</span></li><li class="fact"><strong>GitOps</strong><span>ArgoCD reconciliation</span></li><li class="fact"><strong>HTTPS</strong><span>Cloudflare DNS + ACM</span></li></ul>
     </div>
   </div>
-  <div class="eks-arch-stage">
-    <div class="eks-arch-canvas"><div class="eks-arch-flow" data-eks-arch-flow aria-live="polite"></div></div>
-    <aside class="eks-arch-info" data-eks-arch-info aria-live="polite"></aside>
-  </div>
-</div>
+</section>
 
-<ol class="case-steps"><li><b>01</b><span>A custom VPC spans two Availability Zones with public and private subnets. EKS worker nodes run in the private subnets while the internet-facing ALB sits in the public networking layer.</span></li><li><b>02</b><span>Amazon ECR stores immutable application images. Each release is tagged with the Git commit SHA so the running version can be traced back to source.</span></li><li><b>03</b><span>Cloudflare manages the DNS zone, ExternalDNS manages the application DNS record, and AWS Certificate Manager provides TLS for <code>2048.nabilenv.com</code>.</span></li><li><b>04</b><span>ArgoCD manages the application, AWS Load Balancer Controller, ExternalDNS and monitoring stack using Git as the source of truth.</span></li><li><b>05</b><span>Prometheus and Grafana provide cluster and workload visibility, with Alertmanager, node metrics and Kubernetes state metrics included through the monitoring stack.</span></li></ol>
-
-<div class="eks-feature-stack">
-  <div class="eks-feature-panel reveal">
-    <div class="eks-feature-head"><div><span class="kicker">Architecture evolution</span><h3>How cluster capacity changed.</h3><p>Monitoring exposed a pod-density constraint on the original worker capacity, so the node group was scaled and the Terraform desired state was updated to match.</p></div></div>
-    <div class="eks-evolution-grid" aria-label="EKS architecture evolution">
-      <div class="eks-evolution-card"><strong>Initial state</strong><p><code>2 × t3.small</code> workers running the application and core platform components.</p></div>
-      <div class="eks-evolution-arrow" aria-hidden="true">→</div>
-      <div class="eks-evolution-card issue"><strong>Constraint found</strong><p>Adding <code>kube-prometheus-stack</code> produced <code>Too many pods</code> scheduling failures.</p></div>
-      <div class="eks-evolution-arrow" aria-hidden="true">→</div>
-      <div class="eks-evolution-card final"><strong>Final state</strong><p><code>3 × t3.small</code> workers, with Terraform aligned to <code>desired_size = 3</code>.</p></div>
+<section class="case-section" id="architecture">
+  <div class="container">
+    <div class="section-head"><span class="label" data-reveal><span class="num">02</span> Architecture</span><h2 class="h2" data-reveal style="--i:1">How it fits together</h2><p class="lead" data-reveal style="--i:2">Follow a request in, or a change out. Select any step to read what it does.</p></div>
+    <div class="arch" data-arch data-reveal>
+      <div class="arch-toolbar">
+        <div class="tabs" role="tablist" aria-label="Flow">
+          <button type="button" role="tab" aria-selected="true" data-flow="0">Request path</button>
+          <button type="button" role="tab" aria-selected="false" data-flow="1">Delivery path</button>
+        </div>
+        <button class="icon-btn" type="button" data-arch-replay><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg>Replay</button>
+      </div>
+      <div class="arch-stage" style="--n:5"><button class="arch-node" type="button" data-i="0"><span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><strong>User</strong><small>Browser</small></button><button class="arch-node" type="button" data-i="1"><span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18Z"/></svg></span><strong>Cloudflare</strong><small>DNS · Security</small></button><button class="arch-node" type="button" data-i="2"><span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v10M12 9 5 17M12 9l7 8"/></svg></span><strong>ALB</strong><small>HTTPS · ACM</small></button><button class="arch-node is-active" type="button" data-i="3"><span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7L12 2.5Z"/><circle cx="12" cy="12" r="3"/></svg></span><strong>EKS</strong><small>Kubernetes</small></button><button class="arch-node" type="button" data-i="4"><span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span><strong>2048 App</strong><small>Pods</small></button></div>
+      <div class="arch-info" aria-live="polite"><div><span class="arch-label">04 / 05 · Managed Kubernetes</span><h3>EKS</h3><p>Amazon EKS provides the managed Kubernetes control plane while the project workloads run across private worker nodes in the VPC.</p></div><ul><li>Managed control plane</li><li>Multi-AZ platform design</li><li>Private worker-node compute</li></ul></div>
+      <script type="application/json" data-arch-data>[[{"icon":"user","title":"User","sub":"Browser","label":"Request source","desc":"A user opens the 2048 application in a browser and sends an HTTPS request to the public application hostname.","points":["Public application entry point","HTTPS request path","No direct access to worker nodes"],"def":false},{"icon":"cloud","title":"Cloudflare","sub":"DNS · Security","label":"DNS and edge","desc":"Cloudflare hosts the DNS zone for the application. ExternalDNS keeps the application record aligned with the AWS load balancer endpoint.","points":["Managed public DNS","Automated DNS updates","Application hostname stays aligned"],"def":false},{"icon":"alb","title":"ALB","sub":"HTTPS · ACM","label":"Traffic ingress","desc":"The internet-facing Application Load Balancer terminates HTTPS using ACM and forwards requests through the Kubernetes ingress path.","points":["TLS termination","Health-aware routing","AWS Load Balancer Controller managed"],"def":false},{"icon":"eks","title":"EKS","sub":"Kubernetes","label":"Managed Kubernetes","desc":"Amazon EKS provides the managed Kubernetes control plane while the project workloads run across private worker nodes in the VPC.","points":["Managed control plane","Multi-AZ platform design","Private worker-node compute"],"def":true},{"icon":"app","title":"2048 App","sub":"Pods","label":"Application workload","desc":"Kubernetes Service and application pods receive the routed traffic inside the cluster and serve the containerised 2048 application.","points":["Containerised workload","Kubernetes-managed replicas","Resource requests and limits"],"def":false}],[{"icon":"git","title":"Git push","sub":"Source","label":"Source change","desc":"A source or deployment change is pushed to GitHub, starting the automated release workflow.","points":["Version-controlled change","Traceable commit history","Pipeline trigger"],"def":false},{"icon":"actions","title":"GitHub Actions","sub":"CI/CD","label":"Build and scan","desc":"GitHub Actions builds the application image, runs security scanning and authenticates to AWS through OIDC.","points":["OIDC authentication","Automated Trivy scanning","Repeatable image build"],"def":false},{"icon":"registry","title":"Amazon ECR","sub":"Registry","label":"Container registry","desc":"The release workflow pushes the immutable application image to Amazon ECR using a Git commit-derived image tag.","points":["Immutable image tags","AWS-native registry","Traceable release artifact"],"def":false},{"icon":"git","title":"Git desired state","sub":"Image tag","label":"Desired state update","desc":"The workflow updates the Kubernetes image reference in Git. Git remains the source of truth for the application deployment state.","points":["Declarative desired state","Release change visible in Git","No direct CI deployment to cluster"],"def":false},{"icon":"argocd","title":"ArgoCD","sub":"GitOps","label":"GitOps reconciliation","desc":"ArgoCD detects the Git change and reconciles the Kubernetes application toward the committed desired state.","points":["Automated sync","Pruning and self-healing","Git-driven deployment"],"def":true},{"icon":"eks","title":"Amazon EKS","sub":"Cluster","label":"Runtime platform","desc":"EKS receives the reconciled Kubernetes change and runs the updated application workload on the cluster.","points":["Managed Kubernetes runtime","Controlled rollout","Observable workload state"],"def":false}]]</script>
+      <script type="application/json" data-arch-icons>{"user":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/></svg>","cloud":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18Z\"/></svg>","alb":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"5\" r=\"2\"/><circle cx=\"5\" cy=\"19\" r=\"2\"/><circle cx=\"12\" cy=\"19\" r=\"2\"/><circle cx=\"19\" cy=\"19\" r=\"2\"/><path d=\"M12 7v10M12 9 5 17M12 9l7 8\"/></svg>","eks":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2.5 20.5 7v10L12 21.5 3.5 17V7L12 2.5Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>","app":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M3 9h18M7 6.5h.01M10 6.5h.01\"/></svg>","git":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\" cy=\"19\" r=\"2\"/><circle cx=\"18\" cy=\"8\" r=\"2\"/><path d=\"M6 7v10M18 10c0 4-6 3-12 7\"/></svg>","actions":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 11l2 2 4-4\"/><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/></svg>","registry":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"1.5\"/><path d=\"M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4\"/></svg>","argocd":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 11a8 8 0 0 0-14.3-4.9L4 8\"/><path d=\"M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16\"/><path d=\"M20 20v-4h-4\"/></svg>"}</script>
+    </div>
+    <ol class="notes" data-stagger><li>A custom VPC spans two Availability Zones with public and private subnets. Worker nodes run in the private subnets; the internet-facing ALB sits in the public layer.</li><li>Amazon ECR stores immutable images. Each release is tagged with the Git commit SHA, so the running version can be traced back to source.</li><li>Cloudflare hosts the DNS zone, ExternalDNS manages the application record and ACM provides TLS for <code>2048.nabilenv.com</code>.</li><li>Argo CD manages the application, the AWS Load Balancer Controller, ExternalDNS and the monitoring stack, with Git as the source of truth.</li><li>Prometheus and Grafana give cluster and workload visibility, with Alertmanager, node metrics and kube-state-metrics included.</li></ol>
+    <div class="evolution">
+      <h3 data-reveal>How cluster capacity changed</h3>
+      <p data-reveal style="--i:1">Adding monitoring showed the original nodes had run out of pod slots, so the node group grew and Terraform was updated to match.</p>
+      <ol class="evo" data-stagger>
+        <li><strong>Started with</strong><p>2 × <code>t3.small</code> workers running the app and core platform components.</p></li>
+        <li><strong>Hit a limit</strong><p>Adding <code>kube-prometheus-stack</code> caused <code>Too many pods</code> scheduling failures.</p></li>
+        <li><strong>Ended with</strong><p>3 × <code>t3.small</code> workers, with Terraform set to <code>desired_size = 3</code>.</p></li>
+      </ol>
     </div>
   </div>
-</div>
-</div></section>
+</section>
 
-<section class="case-section"><div class="container"><span class="kicker">03 — Implementation</span><h2>How it was implemented.</h2><ol class="case-steps"><li><b>01</b><span>Built reusable Terraform modules for the VPC, EKS cluster, ECR and IAM, then composed them through a development environment in <code>eu-west-2</code>.</span></li><li><b>02</b><span>Containerised the 2048 application and created Kubernetes Deployment, ClusterIP Service and Ingress manifests with explicit CPU and memory requests and limits.</span></li><li><b>03</b><span>Configured GitHub Actions to authenticate to AWS using OIDC. Terraform pull requests run validation, Checkov and planning; changes reaching <code>main</code> can apply the infrastructure.</span></li><li><b>04</b><span>Created a separate application release workflow that builds the image, scans it with Trivy, pushes it to ECR, updates the Kubernetes image tag in Git and leaves deployment to ArgoCD.</span></li><li><b>05</b><span>Enabled ArgoCD automated sync, pruning and self-healing so manual drift in the cluster is corrected back to the state stored in Git.</span></li><li><b>06</b><span>Deployed kube-prometheus-stack through ArgoCD and used Grafana dashboards to inspect cluster CPU, memory, workloads, networking, kubelet and node metrics.</span></li></ol>
-<div class="project-terminal reveal" data-terminal-once data-terminal-lines='["$ terraform plan", "$ kubectl get nodes", "$ kubectl get pods -A", "$ argocd app list"]'><div class="terminal-bar"><i></i><i></i><i></i><span>terraform · eks · argocd</span></div><pre><code data-terminal-output></code><span class="terminal-cursor">▋</span></pre></div>
-
-<div class="eks-feature-stack">
-  <div class="eks-feature-panel reveal">
-    <div class="eks-feature-head"><div><span class="kicker">Engineering decisions</span><h3>Why the platform was designed this way.</h3><p>Expand a decision to see the reasoning and trade-off behind it.</p></div></div>
-    <div class="eks-decisions">
-      <div class="eks-decision">
-        <button class="eks-decision-toggle" type="button" aria-expanded="false"><span class="eks-decision-no">01</span><span class="eks-decision-title">ArgoCD for deployment</span><span class="eks-decision-summary">Git remains the desired application state</span><span class="eks-decision-plus" aria-hidden="true">+</span></button>
-        <div class="eks-decision-detail"><div><div class="eks-decision-copy"><p><strong>Decision</strong>Use ArgoCD to deploy Kubernetes application changes.</p><p><strong>Reason</strong>Git stores the desired state while automated sync, pruning and self-healing reconcile the cluster.</p><p><strong>Trade-off</strong>ArgoCD becomes another platform component that must remain healthy and correctly configured.</p></div></div></div>
-      </div>
-      <div class="eks-decision">
-        <button class="eks-decision-toggle" type="button" aria-expanded="false"><span class="eks-decision-no">02</span><span class="eks-decision-title">GitHub OIDC</span><span class="eks-decision-summary">AWS authentication without long-lived access keys</span><span class="eks-decision-plus" aria-hidden="true">+</span></button>
-        <div class="eks-decision-detail"><div><div class="eks-decision-copy"><p><strong>Decision</strong>Authenticate GitHub Actions to AWS through OIDC.</p><p><strong>Reason</strong>The workflows can assume scoped IAM roles without storing long-lived AWS credentials in GitHub.</p><p><strong>Trade-off</strong>The IAM trust relationship and permissions need to be defined carefully for each workflow.</p></div></div></div>
-      </div>
-      <div class="eks-decision">
-        <button class="eks-decision-toggle" type="button" aria-expanded="false"><span class="eks-decision-no">03</span><span class="eks-decision-title">Private worker nodes</span><span class="eks-decision-summary">Keep compute away from direct internet exposure</span><span class="eks-decision-plus" aria-hidden="true">+</span></button>
-        <div class="eks-decision-detail"><div><div class="eks-decision-copy"><p><strong>Decision</strong>Run EKS worker nodes in private subnets.</p><p><strong>Reason</strong>The public ALB handles internet-facing traffic while cluster compute remains on the private networking layer.</p><p><strong>Trade-off</strong>Private workers still need a controlled outbound path for dependencies and AWS service access.</p></div></div></div>
-      </div>
-      <div class="eks-decision">
-        <button class="eks-decision-toggle" type="button" aria-expanded="false"><span class="eks-decision-no">04</span><span class="eks-decision-title">Explicit ALB Controller VPC configuration</span><span class="eks-decision-summary">Remove unreliable metadata discovery</span><span class="eks-decision-plus" aria-hidden="true">+</span></button>
-        <div class="eks-decision-detail"><div><div class="eks-decision-copy"><p><strong>Decision</strong>Set <code>region</code> and VPC ID explicitly in the controller Helm values.</p><p><strong>Reason</strong>The controller was restarting when automatic region/VPC discovery through instance metadata failed.</p><p><strong>Trade-off</strong>The deployment values now contain environment-specific settings that must stay aligned with Terraform.</p></div></div></div>
+<section class="case-section" id="build">
+  <div class="container">
+    <div class="section-head"><span class="label" data-reveal><span class="num">03</span> Build</span><h2 class="h2" data-reveal style="--i:1">How I built it</h2></div>
+    <div class="build">
+      <ol class="steps-list" data-stagger><li>Built reusable Terraform modules for the VPC, EKS cluster, ECR and IAM, then composed them through a development environment in <code>eu-west-2</code>.</li><li>Containerised the 2048 application and created Kubernetes Deployment, ClusterIP Service and Ingress manifests with explicit CPU and memory requests and limits.</li><li>Configured GitHub Actions to authenticate to AWS using OIDC. Terraform pull requests run validation, Checkov and planning; changes reaching <code>main</code> can apply the infrastructure.</li><li>Created a separate application release workflow that builds the image, scans it with Trivy, pushes it to ECR, updates the Kubernetes image tag in Git and leaves deployment to ArgoCD.</li><li>Enabled ArgoCD automated sync, pruning and self-healing so manual drift in the cluster is corrected back to the state stored in Git.</li><li>Deployed kube-prometheus-stack through ArgoCD and used Grafana dashboards to inspect cluster CPU, memory, workloads, networking, kubelet and node metrics.</li></ol>
+      <div class="term" data-term='[&quot;$ terraform plan&quot;,&quot;$ kubectl get nodes&quot;,&quot;✓ 3 nodes Ready&quot;,&quot;$ kubectl get pods -A&quot;,&quot;$ argocd app list&quot;]' data-reveal>
+        <div class="term-bar"><i></i><i></i><i></i><span>2048-eks-platform</span></div>
+        <pre aria-label="Commands used"></pre>
+        <noscript><pre>$ terraform plan
+$ kubectl get nodes
+✓ 3 nodes Ready
+$ kubectl get pods -A
+$ argocd app list</pre></noscript>
       </div>
     </div>
-  </div>
-
-  <div class="eks-feature-panel eks-evidence-wrap reveal">
-    <div class="eks-feature-head"><div><span class="kicker">Engineering evidence</span><h3>Inspect the implementation.</h3><p>The drawer stays closed by default and exposes the repository structure, core commands and release path when needed.</p></div><button class="eks-evidence-toggle" type="button" aria-expanded="false" aria-controls="eks-evidence-drawer">View evidence <span aria-hidden="true">↓</span></button></div>
-    <div class="eks-evidence-drawer" id="eks-evidence-drawer"><div><div class="eks-evidence-inner">
-      <div class="eks-evidence-tabs" role="tablist" aria-label="Engineering evidence">
-        <button class="eks-evidence-tab active" type="button" role="tab" aria-selected="true" data-evidence-tab="structure">Repository structure</button>
-        <button class="eks-evidence-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-evidence-tab="commands">Key commands</button>
-        <button class="eks-evidence-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-evidence-tab="delivery">Delivery flow</button>
-      </div>
-      <div class="eks-evidence-pane active" role="tabpanel" data-evidence-pane="structure"><pre>2048-eks-platform/
+    <div class="sub-head"><h3 data-reveal>Decisions and trade-offs</h3><p data-reveal style="--i:1">Why the platform is built this way, and what each choice costs.</p></div>
+    <div class="decisions" data-stagger>
+      <details class="decision" open><summary><span>01</span><span><strong>Argo CD for deployment</strong><small>Git stays the desired state</small></span><i aria-hidden="true">+</i></summary><dl><dt>Decision</dt><dd>Deploy Kubernetes changes with Argo CD.</dd><dt>Why</dt><dd>Git stores the desired state, and automated sync, pruning and self-healing reconcile the cluster to it.</dd><dt>Trade-off</dt><dd>Argo CD becomes another platform component that has to stay healthy and correctly configured.</dd></dl></details>
+      <details class="decision"><summary><span>02</span><span><strong>GitHub OIDC</strong><small>No long-lived AWS keys</small></span><i aria-hidden="true">+</i></summary><dl><dt>Decision</dt><dd>Authenticate GitHub Actions to AWS through OIDC.</dd><dt>Why</dt><dd>Workflows assume scoped IAM roles without storing AWS credentials in GitHub.</dd><dt>Trade-off</dt><dd>The IAM trust relationship and permissions need defining carefully for each workflow.</dd></dl></details>
+      <details class="decision"><summary><span>03</span><span><strong>Private worker nodes</strong><small>Compute stays off the internet</small></span><i aria-hidden="true">+</i></summary><dl><dt>Decision</dt><dd>Run EKS worker nodes in private subnets.</dd><dt>Why</dt><dd>The public ALB takes internet traffic while cluster compute stays on the private network.</dd><dt>Trade-off</dt><dd>Private workers still need a controlled outbound path for dependencies and AWS APIs.</dd></dl></details>
+      <details class="decision"><summary><span>04</span><span><strong>Explicit ALB Controller config</strong><small>No metadata guessing</small></span><i aria-hidden="true">+</i></summary><dl><dt>Decision</dt><dd>Set the region and VPC ID explicitly in the controller’s Helm values.</dd><dt>Why</dt><dd>The controller kept restarting when automatic discovery through instance metadata failed.</dd><dt>Trade-off</dt><dd>The values now hold environment-specific settings that must stay in line with Terraform.</dd></dl></details>
+    </div>
+    <div class="sub-head"><h3 data-reveal>From the repository</h3></div>
+    <div class="evidence" data-stagger><figure><figcaption>Repository structure</figcaption><pre>2048-eks-platform/
 ├── .github/workflows/
 │   ├── app-release.yml
 │   └── terraform.yml
@@ -142,46 +138,92 @@
 │   ├── aws-load-balancer-controller/
 │   ├── external-dns/
 │   └── monitoring/
-└── app/</pre></div>
-      <div class="eks-evidence-pane" role="tabpanel" data-evidence-pane="commands"><pre>$ terraform plan
-$ kubectl get nodes
-$ kubectl get pods -A
-$ argocd app list</pre></div>
-      <div class="eks-evidence-pane" role="tabpanel" data-evidence-pane="delivery"><pre>Git push
+└── app/</pre></figure><figure><figcaption>Release path</figcaption><pre>git push
   → GitHub Actions
   → Trivy scan + image build
   → Amazon ECR
-  → Kubernetes image tag updated in Git
-  → ArgoCD reconciliation
-  → Amazon EKS</pre></div>
-    </div></div></div>
+  → image tag updated in Git
+  → Argo CD sync
+  → Amazon EKS</pre></figure><figure><figcaption>Infrastructure path</figcaption><pre>pull request
+  → terraform fmt + validate
+  → Checkov scan
+  → terraform plan
+merge to main
+  → terraform apply</pre></figure></div>
   </div>
-</div>
-</div></section>
+</section>
 
-<section class="case-section alt case-results-section"><div class="container">
-<div class="case-resolution-head"><span class="kicker">04 — Troubleshooting</span><h2>Issues resolved.</h2></div>
-<div class="case-resolution-grid">
-  <article class="card case-resolution-card reveal"><span class="case-resolution-no">01</span><span class="kicker">Node registration</span><h3>Worker nodes failed to join the cluster</h3><div class="case-resolution-detail"><p><strong>Problem</strong>The EKS control plane was running, but the managed node group kept failing and no healthy worker nodes appeared in Kubernetes. Checking the node group, kube-system pods, private-subnet routing and IAM showed that worker bootstrap depended on the VPC CNI being available early enough.</p><p><strong>Fix</strong>I made the core EKS add-ons explicit in Terraform and configured <code>vpc-cni</code> with <code>before_compute = true</code>. After applying the change, the <code>aws-node</code> pods came up and <code>kubectl get nodes</code> showed the workers in <code>Ready</code> state.</p></div></article>
-  <article class="card case-resolution-card reveal"><span class="case-resolution-no">02</span><span class="kicker">VPC detection</span><h3>Load Balancer Controller kept restarting</h3><div class="case-resolution-detail"><p><strong>Problem</strong>After installing the AWS Load Balancer Controller, the pod went into a crash/restart loop. Its logs showed that it was failing while trying to discover the AWS region and VPC through instance metadata, so it could not provision an Application Load Balancer for the Ingress.</p><p><strong>Fix</strong>I stopped relying on automatic discovery and set <code>region: eu-west-2</code> and the VPC ID explicitly in the controller Helm values. I kept those values in the version-controlled <code>values.yml</code> used by ArgoCD. The controller then stayed running and provisioned the ALB for the 2048 Ingress.</p></div></article>
-  <article class="card case-resolution-card reveal"><span class="case-resolution-no">03</span><span class="kicker">Cluster capacity</span><h3>Monitoring pods were stuck Pending</h3><div class="case-resolution-detail"><p><strong>Problem</strong>After I added <code>kube-prometheus-stack</code>, several monitoring pods would not schedule. <code>kubectl describe pod</code> reported <code>Too many pods</code>. The existing <code>t3.small</code> workers had run out of available pod slots, even though CPU and memory were not the main limit.</p><p><strong>Fix</strong>I scaled the managed node group to three workers and aligned Terraform to <code>desired_size = 3</code>. Once the third node became <code>Ready</code>, the previously Pending monitoring pods scheduled successfully.</p></div></article>
-</div>
-<div class="card case-outcome-panel reveal"><h2>Outcome.</h2><p>The outcome of the EKS project was a production-grade Kubernetes platform on AWS capable of running, exposing, updating and monitoring a containerised application. It gave me practical experience in managing deployment automation, platform reliability, security controls and observability within a more complex environment. It also helped me gain a deeper insight into the underlying issues around networking, IAM, cluster capacity and Kubernetes itself. Overall, the project strengthened my understanding of how Kubernetes environments are designed, operated and maintained.</p></div>
-</div></section>
-</main>
-<footer class="footer">
-  <div class="container footer-grid">
-    <div class="footer-brand"><a class="brand" href="../index.html"><span class="brand-terminal" aria-hidden="true">&gt;_</span><span>Nabil Islam</span></a><p class="footer-description">Cloud infrastructure, automation and delivery — focused on building reliable systems and documenting the learning behind the work.</p><span class="availability"><i></i> Open to relevant DevOps conversations</span></div>
-    <div class="footer-links"><div><strong>Explore</strong><a href="../projects.html">Projects</a><a href="../lab.html">DevOps Lab</a><a href="../experience.html">Experience</a><a href="../articles.html">Articles</a></div><div><strong>About</strong><a href="../about.html">About me</a><a href="../contact.html">Contact</a></div></div>
-    <div class="footer-social" aria-label="Social links"><a class="footer-social-link linkedin" href="https://uk.linkedin.com/in/nabilbislam" target="_blank" rel="noopener noreferrer"><span class="footer-social-icon"><img src="../assets/icons/linkedin.svg" alt="" aria-hidden="true"></span><span>LinkedIn</span><b aria-hidden="true">↗</b></a><a class="footer-social-link github" href="https://github.com/nabilislam30" target="_blank" rel="noopener noreferrer"><span class="footer-social-icon"><img src="../assets/icons/github.svg" alt="" aria-hidden="true"></span><span>GitHub</span><b aria-hidden="true">↗</b></a><a class="footer-social-link instagram" href="https://www.instagram.com/devwithnabil/" target="_blank" rel="noopener noreferrer"><span class="footer-social-icon"><img src="../assets/icons/instagram.svg" alt="" aria-hidden="true"></span><span>Instagram</span><b aria-hidden="true">↗</b></a></div>
+<section class="case-section" id="problems">
+  <div class="container">
+    <div class="section-head"><span class="label" data-reveal><span class="num">04</span> Problems</span><h2 class="h2" data-reveal style="--i:1">What went wrong and how I fixed it</h2></div>
+    <div class="problems" data-stagger>
+      <article class="card problem"><span class="card-kicker"><span>Node registration</span><span>01</span></span><h3>Worker nodes failed to join the cluster</h3><dl><div><dt>Problem</dt><dd>The EKS control plane was running, but the managed node group kept failing and no healthy worker nodes appeared in Kubernetes. Checking the node group, kube-system pods, private-subnet routing and IAM showed that worker bootstrap depended on the VPC CNI being available early enough.</dd></div><div><dt class="fix">Fix</dt><dd>I made the core EKS add-ons explicit in Terraform and configured <code>vpc-cni</code> with <code>before_compute = true</code>. After applying the change, the <code>aws-node</code> pods came up and <code>kubectl get nodes</code> showed the workers in <code>Ready</code> state.</dd></div></dl></article>
+      <article class="card problem"><span class="card-kicker"><span>VPC detection</span><span>02</span></span><h3>Load Balancer Controller kept restarting</h3><dl><div><dt>Problem</dt><dd>After installing the AWS Load Balancer Controller, the pod went into a crash/restart loop. Its logs showed that it was failing while trying to discover the AWS region and VPC through instance metadata, so it could not provision an Application Load Balancer for the Ingress.</dd></div><div><dt class="fix">Fix</dt><dd>I stopped relying on automatic discovery and set <code>region: eu-west-2</code> and the VPC ID explicitly in the controller Helm values. I kept those values in the version-controlled <code>values.yml</code> used by ArgoCD. The controller then stayed running and provisioned the ALB for the 2048 Ingress.</dd></div></dl></article>
+      <article class="card problem"><span class="card-kicker"><span>Cluster capacity</span><span>03</span></span><h3>Monitoring pods were stuck Pending</h3><dl><div><dt>Problem</dt><dd>After I added <code>kube-prometheus-stack</code>, several monitoring pods would not schedule. <code>kubectl describe pod</code> reported <code>Too many pods</code>. The existing <code>t3.small</code> workers had run out of available pod slots, even though CPU and memory were not the main limit.</dd></div><div><dt class="fix">Fix</dt><dd>I scaled the managed node group to three workers and aligned Terraform to <code>desired_size = 3</code>. Once the third node became <code>Ready</code>, the previously Pending monitoring pods scheduled successfully.</dd></div></dl></article>
+    </div>
   </div>
-  <div class="container footer-bottom"><span>© <span data-year></span> Nabil Islam</span><span>nabildev.com</span></div>
+</section>
+
+<section class="case-section" id="outcome">
+  <div class="container">
+    <div class="section-head"><span class="label" data-reveal><span class="num">05</span> Outcome</span><h2 class="h2" data-reveal style="--i:1">Where it ended up</h2></div>
+    <div class="outcome">
+      <div class="prose" data-reveal><p>The outcome of the EKS project was a production-grade Kubernetes platform on AWS capable of running, exposing, updating and monitoring a containerised application. It gave me practical experience in managing deployment automation, platform reliability, security controls and observability within a more complex environment. It also helped me gain a deeper insight into the underlying issues around networking, IAM, cluster capacity and Kubernetes itself. Overall, the project strengthened my understanding of how Kubernetes environments are designed, operated and maintained.</p></div>
+      <a class="next-case" href="/projects/ecs-threat-composer" data-reveal style="--i:1"><small>Next case study</small><strong>Threat Composer on ECS Fargate</strong><span>Containers · AWS</span><em>Read it <span class="arrow-right" aria-hidden="true">→</span></em></a>
+    </div>
+  </div>
+</section>
+<section class="section section-cta">
+  <div class="container">
+    <div class="cta" data-reveal>
+      <div>
+        <h2>Questions about this build?</h2>
+        <p>Happy to talk through any part of it, including what I’d do differently.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/contact">Send a message</a>
+        <a class="btn" href="https://github.com/nabilislam30/2048-eks-platform" target="_blank" rel="noopener noreferrer">Source on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="brand-mark">&gt;_</span>Nabil Islam</a>
+        <p>DevOps engineer in London, working on cloud infrastructure, automation and delivery.</p>
+      </div>
+      <div>
+        <p class="footer-title">Site</p>
+        <ul class="footer-links">
+          <li><a href="/projects">Projects</a></li>
+          <li><a href="/lab">Lab</a></li>
+          <li><a href="/experience">Experience</a></li>
+          <li><a href="/articles">Articles</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Elsewhere</p>
+        <ul class="footer-links">
+          <li><a href="https://github.com/nabilislam30" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://uk.linkedin.com/in/nabilbislam" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/devwithnabil/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="/assets/Nabil-Islam-CV.pdf" download>CV (PDF)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base"><span>© <span data-year>2026</span> Nabil Islam</span><span>Built with HTML, CSS and a little JavaScript. Hosted on Cloudflare Pages.</span></div>
+  </div>
 </footer>
-<div class="command-backdrop" data-command-backdrop hidden><div class="command-palette" role="dialog" aria-modal="true" aria-label="Quick navigation"><div class="command-search"><span>&gt;_</span><input type="search" placeholder="Type a page or action…" autocomplete="off" data-command-input><kbd>Esc</kbd></div><div class="command-results"><a href="../index.html" data-command-item><span>⌂</span><div><strong>Home</strong><small>Return to the homepage</small></div></a><a href="../projects.html" data-command-item><span>◇</span><div><strong>Projects</strong><small>Engineering case studies</small></div></a><a href="../lab.html" data-command-item><span>●</span><div><strong>Lab</strong><small>Kubernetes hands-on labs</small></div></a><a href="../experience.html" data-command-item><span>↗</span><div><strong>Experience</strong><small>Professional and technical journey</small></div></a><a href="../articles.html" data-command-item><span>≡</span><div><strong>Articles</strong><small>Technical notes and explainers</small></div></a><a href="../about.html" data-command-item><span>○</span><div><strong>About</strong><small>Background and approach</small></div></a><a href="../contact.html" data-command-item><span>✉</span><div><strong>Contact</strong><small>Start a conversation</small></div></a><a href="https://github.com/nabilislam30" target="_blank" rel="noopener noreferrer" data-command-item><span>⌘</span><div><strong>GitHub</strong><small>Open public repositories</small></div></a><a href="https://uk.linkedin.com/in/nabilbislam" target="_blank" rel="noopener noreferrer" data-command-item><span>in</span><div><strong>LinkedIn</strong><small>Open professional profile</small></div></a></div></div></div>
-<script src="../assets/script.js"></script>
-<script src="../assets/case-nav-20260910.js"></script>
-<script src="../assets/architecture-inspect-20260910.js"></script>
-<script src="../assets/eks-feature-pack-20260910.js"></script>
-<script src="../assets/eks-visual-architecture-20260910.js"></script>
+<div class="search-dialog" data-search hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search pages and articles" autocomplete="off" aria-label="Search"><kbd>Esc</kbd></div>
+    <ul class="search-results" data-search-results></ul>
+  </div>
+</div>
 </body>
 </html>

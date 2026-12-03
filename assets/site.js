@@ -133,10 +133,11 @@
     { url: '/', title: 'Home', text: 'Overview of my work' },
     { url: '/projects', title: 'Projects', text: 'Case studies: EKS, ECS, Terraform, Docker' },
     { url: '/lab', title: 'Kubernetes lab', text: 'Hands-on Kubernetes exercises' },
-    { url: '/experience', title: 'Experience', text: 'Roles and training' },
-    { url: '/articles', title: 'Articles', text: 'Technical writing on EKS, ECS and system design' },
+    { url: '/experience', title: 'Experience', text: 'Fimatix, CoderCo and second-line support' },
+    { url: '/articles', title: 'Articles', text: 'Technical writing on Amazon EKS and Kubernetes' },
     { url: '/about', title: 'About', text: 'How I got into DevOps' },
     { url: '/contact', title: 'Contact', text: 'Send me a message' },
+    { url: '/assets/Nabil-Islam-CV.pdf', title: 'CV', text: 'Download my CV (PDF)' },
     { url: 'https://github.com/nabilislam30', title: 'GitHub', text: 'Public repositories', external: true },
     { url: 'https://uk.linkedin.com/in/nabilbislam', title: 'LinkedIn', text: 'Professional profile', external: true }
   ];

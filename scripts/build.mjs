@@ -108,7 +108,7 @@ const extractOgConfig = (rel, html) => {
   const titleTag = decodeText(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '').replace(/\s+[—-]\s+Nabil Islam.*$/i, '');
   const title = h1 || titleTag || 'Nabil Islam';
 
-  let tech = decodeText(html.match(/<span class="kicker">([\s\S]*?)<\/span>/i)?.[1] || '');
+  let tech = decodeText(html.match(/data-og-tech="([^"]*)"/i)?.[1] || html.match(/<span class="kicker">([\s\S]*?)<\/span>/i)?.[1] || '');
   if (isArticlesIndex) tech = 'Terraform · Containers · CI/CD · Observability';
   if (!tech) tech = isProject ? 'Cloud · Infrastructure · Automation' : 'Engineering notes · DevOps learning';
 

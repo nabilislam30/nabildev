@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About — Nabil Islam</title>
-<meta name="description" content="How Nabil Islam moved from second-line support into DevOps engineering, and the approach he brings to cloud infrastructure and automation.">
+<meta name="description" content="Nabil Islam is a Junior DevOps Engineer in London. How he moved from second-line support into DevOps, and what he works with.">
 <link rel="canonical" href="https://nabildev.com/about">
 <script>(function(){var d=document.documentElement;d.classList.add('js');if(window.CSS&&CSS.supports('animation-timeline: view()'))d.classList.add('scroll-driven');try{var t=localStorage.getItem('nabil-theme');if(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))d.dataset.theme='light';}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,14 +16,14 @@
 <meta name="theme-color" content="#f8f0e6" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="About — Nabil Islam">
-<meta property="og:description" content="How Nabil Islam moved from second-line support into DevOps engineering, and the approach he brings to cloud infrastructure and automation.">
+<meta property="og:description" content="Nabil Islam is a Junior DevOps Engineer in London. How he moved from second-line support into DevOps, and what he works with.">
 <meta property="og:url" content="https://nabildev.com/about">
 <meta property="og:image" content="https://nabildev.com/assets/social-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="About — Nabil Islam">
-<meta name="twitter:description" content="How Nabil Islam moved from second-line support into DevOps engineering, and the approach he brings to cloud infrastructure and automation.">
+<meta name="twitter:description" content="Nabil Islam is a Junior DevOps Engineer in London. How he moved from second-line support into DevOps, and what he works with.">
 <meta name="twitter:image" content="https://nabildev.com/assets/social-preview.png">
 <script src="/assets/site.js?v=20261203" defer></script>
 </head>
@@ -44,19 +44,46 @@
   <div class="mobile-menu" id="mobile-menu" data-mobile-menu><a href="/">Home</a><a href="/projects">Projects</a><a href="/lab">Lab</a><a href="/experience">Experience</a><a href="/articles">Articles</a><a href="/about" aria-current="page">About</a><a href="/contact">Contact</a></div>
 </header>
 <main id="main">
+
 <section class="page-hero">
-  <div class="container">
-    <span class="label" data-intro>About</span>
-    <h1 data-intro style="--i:1">About me</h1>
-    <p class="lead" data-intro style="--i:2">I’m a DevOps Engineer with three years of experience in second-line support. That background still shapes how I troubleshoot problems, understand systems and approach infrastructure work.</p>
+  <div class="container about-hero">
+    <div>
+      <span class="label" data-intro>About</span>
+      <h1 data-intro style="--i:1">About me</h1>
+      <p class="lead" data-intro style="--i:2">I’m Nabil, a Junior DevOps Engineer at Fimatix in London. Before DevOps I spent three years in second-line support, and that still shapes how I troubleshoot and how I think about the people using a system.</p>
+      <div class="btn-row" data-intro style="--i:3;margin-top:28px">
+        <a class="btn btn-primary" href="/assets/Nabil-Islam-CV.pdf" download>Download CV <span class="arrow" aria-hidden="true">↓</span></a>
+        <a class="btn" href="/contact">Get in touch</a>
+      </div>
+    </div>
+    <figure class="portrait" data-intro style="--i:2">
+      <picture><source srcset="/assets/nabil-islam.webp" type="image/webp"><img src="/assets/nabil-islam.jpg" width="400" height="400" alt="Nabil Islam"></picture>
+    </figure>
   </div>
 </section>
 <section class="section" style="padding-top:0">
   <div class="container split">
     <div class="section-head"><h2 class="h2" data-reveal>How I got into DevOps</h2></div>
     <div class="prose" data-stagger>
-      <p>I spent three years in second-line support, working across Active Directory, Microsoft 365, Windows Server, SQL and VPNs. I enjoyed the troubleshooting side of the role, but I wanted to move closer to the infrastructure itself: <strong>building systems rather than only supporting them.</strong></p>
-      <p>That led me to CoderCo, hands-on DevOps projects and eventually my first DevOps role. I now contribute to infrastructure changes, deployments and automation, and I keep developing my AWS, Kubernetes and system design knowledge through personal projects.</p>
+      <p>I spent three years in second-line support, working across Active Directory, Microsoft 365, Windows Server, SQL and VPNs. I enjoyed the troubleshooting, but I wanted to move closer to the infrastructure itself: <strong>building systems rather than only supporting them.</strong></p>
+      <p>I joined CoderCo in 2025 and started building real things on AWS: containerised apps, Terraform networking, GitHub Actions pipelines. The projects on this site came out of that work.</p>
+      <p>In March 2026 I joined Fimatix as a Junior DevOps Engineer. I work on Azure DevOps pipelines, Terraform and workloads across AWS and Azure, and I keep building my own projects to go deeper on Kubernetes and system design.</p>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="h2" data-reveal>What I work with</h2>
+      <p class="lead" data-reveal style="--i:1">The tools I use at work and in my own projects.</p>
+    </div>
+    <div class="grid grid-3" data-stagger>
+      <article class="card skill-card"><span class="card-kicker">Cloud</span><ul><li>AWS: EC2, VPC, IAM, ECS, EKS, S3, RDS, Route 53</li><li>Azure: virtual machines, Container Registry</li></ul></article>
+      <article class="card skill-card"><span class="card-kicker">Infrastructure as code</span><ul><li>Terraform modules and remote state</li><li>Reusable environments</li></ul></article>
+      <article class="card skill-card"><span class="card-kicker">Containers</span><ul><li>Docker and multi-stage builds</li><li>Kubernetes, Helm and Argo CD</li></ul></article>
+      <article class="card skill-card"><span class="card-kicker">CI/CD</span><ul><li>GitHub Actions</li><li>Azure DevOps pipelines</li></ul></article>
+      <article class="card skill-card"><span class="card-kicker">Monitoring</span><ul><li>Prometheus and Grafana</li><li>Amazon CloudWatch</li></ul></article>
+      <article class="card skill-card"><span class="card-kicker">Systems and scripting</span><ul><li>Linux, Bash and Python</li><li>Windows Server, Active Directory, Microsoft 365</li></ul></article>
     </div>
   </div>
 </section>
@@ -92,7 +119,7 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="/"><span class="brand-mark">&gt;_</span>Nabil Islam</a>
-        <p>DevOps engineer in the UK, working on cloud infrastructure, automation and delivery.</p>
+        <p>DevOps engineer in London, working on cloud infrastructure, automation and delivery.</p>
       </div>
       <div>
         <p class="footer-title">Site</p>
@@ -111,6 +138,7 @@
           <li><a href="https://github.com/nabilislam30" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a href="https://uk.linkedin.com/in/nabilbislam" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           <li><a href="https://www.instagram.com/devwithnabil/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="/assets/Nabil-Islam-CV.pdf" download>CV (PDF)</a></li>
         </ul>
       </div>
     </div>
