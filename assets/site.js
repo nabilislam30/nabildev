@@ -3,6 +3,14 @@
   const root = document.documentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Restart a one-shot CSS animation on an element */
+  const arrive = (node) => {
+    if (!node) return;
+    node.classList.remove('is-arriving');
+    void node.offsetWidth;
+    node.classList.add('is-arriving');
+  };
+
   /* ---------- Theme ---------- */
   const themeBtn = document.querySelector('[data-theme-toggle]');
   const syncThemeLabel = () => {
@@ -43,11 +51,14 @@
   document.querySelectorAll('[data-stagger]').forEach((group) => {
     [...group.children].forEach((child, i) => {
       child.setAttribute('data-reveal', '');
-      child.style.setProperty('--i', Math.min(i, 8));
+      child.style.setProperty('--i', Math.min(i, 5));
     });
   });
   const revealEls = document.querySelectorAll('[data-reveal]');
-  if (reduceMotion || !('IntersectionObserver' in window)) {
+  const scrollDriven = root.classList.contains('scroll-driven');
+  if (scrollDriven) {
+    /* CSS animation-timeline drives the reveals */
+  } else if (reduceMotion || !('IntersectionObserver' in window)) {
     revealEls.forEach((el) => el.classList.add('is-in'));
   } else {
     const io = new IntersectionObserver((entries) => {
@@ -69,7 +80,9 @@
     const list = el.querySelector('.steps');
     const state = el.querySelector('[data-pipeline-state]');
     const log = el.querySelector('[data-pipeline-log]');
+    const signal = el.querySelector('.signal');
     const STEP_MS = 1400;
+    const moveSignal = (step) => { if (signal) signal.style.setProperty('--signal-y', `${step.offsetTop + step.offsetHeight / 2}px`); };
     const HOLD_MS = 3800;
     let index = -1;
     let timer = null;
@@ -87,6 +100,7 @@
       el.dataset.state = 'running';
       state.textContent = 'running';
       writeLog(['<span class="prompt">$</span> git push origin main']);
+      if (signal) { signal.style.transition = 'none'; moveSignal(steps[0]); void signal.offsetWidth; signal.style.transition = ''; }
     };
     const finishAll = () => {
       steps.forEach((s) => {
@@ -116,6 +130,8 @@
       if (index < steps.length) {
         const next = steps[index];
         next.classList.add('is-active');
+        moveSignal(next);
+        arrive(next.querySelector('.step-icon'));
         next.querySelector('.step-status').innerHTML = '<span class="spinner" aria-hidden="true"></span>';
         list.style.setProperty('--progress', steps.length > 1 ? index / (steps.length - 1) : 1);
         timer = setTimeout(tick, STEP_MS);
@@ -131,6 +147,166 @@
       new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(el);
     }
     timer = setTimeout(tick, 1100);
+  }
+
+  /* ---------- Chapter rail ---------- */
+  const rail = document.querySelector('[data-rail]');
+  if (rail && 'IntersectionObserver' in window) {
+    const links = [...rail.querySelectorAll('a')];
+    const sections = links.map((a) => document.querySelector(a.hash));
+    const hero = document.querySelector('.hero');
+    let current = -1;
+    let heroVisible = true;
+    const publish = () => {
+      const show = !heroVisible && current >= 0;
+      rail.classList.toggle('is-visible', show);
+      rail.inert = !show;
+    };
+    const select = (index) => {
+      if (index === current) return;
+      current = index;
+      links.forEach((a, i) => {
+        a.classList.toggle('is-past', i < index);
+        if (i === index) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
+      rail.style.setProperty('--rail-progress', `${(index / (links.length - 1)) * 100}%`);
+      publish();
+    };
+    rail.hidden = false;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) select(sections.indexOf(entry.target)); });
+    }, { rootMargin: '-49% 0px -49% 0px' });
+    sections.forEach((sec) => sec && io.observe(sec));
+    if (hero) new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; publish(); }, { rootMargin: '-72px 0px 0px 0px' }).observe(hero);
+    const startIndex = sections.findLastIndex((sec) => sec && sec.getBoundingClientRect().top <= innerHeight * 0.5);
+    if (startIndex >= 0) select(startIndex);
+  }
+
+  /* ---------- Architecture map ---------- */
+  const map = document.querySelector('[data-map]');
+  if (map) runMap(map);
+
+  function runMap(el) {
+    const data = JSON.parse(el.querySelector('[data-map-data]').textContent);
+    const nodes = [...el.querySelectorAll('.map-node')];
+    const links = [...el.querySelectorAll('.map-link')];
+    const bars = [...el.querySelectorAll('.map-progress span')];
+    const tabs = [...el.querySelectorAll('[data-mode]')];
+    const caption = el.querySelector('[data-map-caption]');
+    const zoneA = el.querySelector('[data-zone-a]');
+    const zoneB = el.querySelector('[data-zone-b]');
+    const replay = el.querySelector('[data-map-replay]');
+    const icons = JSON.parse(el.querySelector('[data-map-icons]').textContent);
+    const HOP = reduceMotion ? 0 : 560, DWELL = 2200;
+    let mode = 'request';
+    let step = -1;
+    let timer = null;
+
+    const render = () => {
+      const flow = data[mode];
+      zoneA.textContent = flow.zones[0];
+      zoneB.textContent = flow.zones[1];
+      nodes.forEach((n, i) => {
+        const d = flow.steps[i];
+        n.querySelector('.node-icon').innerHTML = icons[d.icon];
+        n.querySelector('.node-name').textContent = d.name;
+        n.querySelector('.node-meta').textContent = d.meta;
+        n.setAttribute('aria-label', `Step ${i + 1}: ${d.name}`);
+      });
+    };
+    const paintCaption = (i) => {
+      const d = data[mode].steps[i];
+      caption.innerHTML = `<div><span class="map-step">${String(i + 1).padStart(2, '0')} / ${String(nodes.length).padStart(2, '0')}</span><h3>${d.title}</h3><p>${d.text}</p></div><ul class="map-facts">${d.facts.map((f) => `<li>${f}</li>`).join('')}</ul>`;
+      caption.classList.remove('map-swap'); void caption.offsetWidth; caption.classList.add('map-swap');
+    };
+    const setState = (i, animate) => {
+      nodes.forEach((n, k) => {
+        n.classList.toggle('is-visited', k < i);
+        n.classList.toggle('is-active', k === i);
+        n.setAttribute('aria-pressed', String(k === i));
+      });
+      links.forEach((l, k) => {
+        const fill = k < i;
+        if (!fill) l.classList.remove('is-filled', 'is-travelling');
+        else l.classList.add('is-filled');
+      });
+      bars.forEach((b, k) => b.classList.toggle('is-on', k <= i));
+      if (animate) arrive(nodes[i]);
+      paintCaption(i);
+      step = i;
+    };
+    const stop = () => { clearTimeout(timer); timer = null; };
+    let finished = false;
+    // Advance one hop at a time from the current step: the signal travels
+    // along the link first, then the next node lights up.
+    const next = () => {
+      const i = step + 1;
+      if (i >= nodes.length) { timer = null; finished = true; return; }
+      if (i === 0) { setState(0, true); timer = setTimeout(next, DWELL); return; }
+      const link = links[i - 1];
+      link.classList.remove('is-travelling'); void link.offsetWidth;
+      link.classList.add('is-filled', 'is-travelling');
+      timer = setTimeout(() => { setState(i, true); timer = setTimeout(next, DWELL); }, HOP);
+    };
+    const play = () => {
+      stop();
+      finished = false;
+      links.forEach((l) => l.classList.remove('is-filled', 'is-travelling'));
+      step = -1;
+      next();
+    };
+    const resume = () => { if (!timer && !finished) timer = setTimeout(next, step < 0 ? 0 : 900); };
+
+    nodes.forEach((n, i) => n.addEventListener('click', () => { stop(); finished = true; setState(i, !reduceMotion); }));
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      if (t.dataset.mode === mode) return;
+      mode = t.dataset.mode;
+      tabs.forEach((b) => b.setAttribute('aria-selected', String(b === t)));
+      render();
+      reduceMotion ? setState(nodes.length - 1, false) : play();
+    }));
+    replay?.addEventListener('click', () => (reduceMotion ? setState(0, false) : play()));
+
+    render();
+    setState(0, false);
+    step = -1;
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) resume();
+      else stop();
+    }, { threshold: 0.45 }).observe(el);
+  }
+
+  /* ---------- Project rows: light the flow chips on arrival and hover ---------- */
+  const rows = document.querySelectorAll('.project-row');
+  rows.forEach((row) => {
+    [...row.querySelectorAll('.flow span, .flow i')].forEach((n) => {
+      const idx = [...n.parentNode.querySelectorAll(n.tagName)].indexOf(n);
+      n.style.setProperty('--n', idx);
+    });
+    row.addEventListener('mouseenter', () => {
+      if (reduceMotion) return;
+      row.classList.remove('is-live');
+      void row.offsetWidth;
+      row.classList.add('is-live');
+    });
+  });
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const rowIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-live'); rowIO.unobserve(e.target); }
+    }), { threshold: 0.6 });
+    rows.forEach((r) => rowIO.observe(r));
+  }
+
+  /* ---------- Cards: pointer light ---------- */
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.addEventListener('pointermove', (e) => {
+      const card = e.target.closest?.('.card');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }, { passive: true });
   }
 
   /* ---------- Search (Ctrl/⌘ K) ---------- */

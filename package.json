@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs && node scripts/case-results-parity-postbuild.mjs && pagefind --site dist --root-selector main --exclude-selectors \".command-backdrop,.pointer-light,.error-page,.search-dialog,.site-header,.site-footer\""
+    "build": "node scripts/build.mjs && node scripts/case-results-parity-postbuild.mjs && pagefind --site dist --root-selector main --exclude-selectors \".command-backdrop,.pointer-light,.error-page,.search-dialog,.site-header,.site-footer,.rail\""
   },
   "devDependencies": {
     "pagefind": "1.5.2",
