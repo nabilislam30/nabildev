@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { createHash } from 'node:crypto';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -159,6 +160,21 @@ const uiFixCss = '<link rel="stylesheet" href="/assets/ui-fixes-20260826.css">';
 const legacyLightCss = '<link rel="stylesheet" href="/assets/legacy-light.css?v=20261203">';
 const featureJs = '<script src="/assets/features.js?v=20260820-01" defer></script>';
 let ogCount = 0;
+const assetHashes = new Map();
+const versionAssets = async (html) => {
+  const refs = [...html.matchAll(/(["'])(\/assets\/[^"'?#]+\.(?:css|js))(?:\?[^"'#]*)?\1/g)];
+  for (const [, , url] of refs) {
+    if (assetHashes.has(url)) continue;
+    try {
+      const body = await fs.readFile(path.join(dist, url));
+      assetHashes.set(url, createHash('sha256').update(body).digest('hex').slice(0, 10));
+    } catch { assetHashes.set(url, null); }
+  }
+  return html.replace(/(["'])(\/assets\/[^"'?#]+\.(?:css|js))(?:\?[^"'#]*)?\1/g, (m, q, url) => {
+    const h = assetHashes.get(url);
+    return h ? `${q}${url}?v=${h}${q}` : m;
+  });
+};
 
 for (const file of htmlFiles) {
   const rel = path.relative(dist, file).split(path.sep).join('/');
@@ -191,6 +207,11 @@ for (const file of htmlFiles) {
     html = html.replace(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${imageUrl}">`);
     ogCount += 1;
   }
+
+  // Version every local CSS/JS reference by the file's content, so a deploy
+  // that changes a file also changes its URL and browsers never pair new
+  // HTML with a stylesheet or script they cached from an earlier deploy.
+  html = await versionAssets(html);
 
   await fs.writeFile(file, html);
 }
