@@ -103,9 +103,14 @@
     let mouseX = 0, camX = 0, scrollP = 0, t0 = performance.now(), raf = 0;
 
     const hex = (h) => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map((c) => c + c).join(''); const n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+    const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
     const readColours = () => {
       light = root.dataset.theme === 'light';
-      try { colA = hex(css('--signal')); colB = hex(css('--accent')); } catch (_) {}
+      try {
+        colA = hex(css('--signal')); colB = hex(css('--accent'));
+        // On the light background, deepen the teal toward the text colour so the points read clearly
+        if (light) colA = mix(colA, hex(css('--text')), 0.25);
+      } catch (_) {}
     };
     const height = (x, z) => {
       const valley = Math.min(1, Math.abs(x) / 16);
@@ -145,7 +150,6 @@
       const max = Math.max(1, document.documentElement.scrollHeight - H);
       scrollP = Math.min(1, Math.max(0, window.scrollY / max));
     };
-    const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
     const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
 
     const draw = (now) => {
@@ -157,7 +161,7 @@
       const camY = 7.5 - scrollP * 3.2;
       const horizon = H * (0.36 + scrollP * 0.12);
       const colour = mix(colA, colB, Math.min(1, scrollP * 1.25));
-      const base = light ? 0.42 : 0.55;
+      const base = light ? 0.78 : 0.55;
 
       // Closing gather progress
       let g = 0, mx = 0, my = 0;
@@ -181,7 +185,7 @@
         const fade = Math.min(1, z / 6) * Math.min(1, (64 - z) / 22);
         const a = base * fade * (0.55 + p.r * 0.45) * (1 - g * 0.6);
         if (a < 0.02) continue;
-        const s = Math.max(0.6, Math.min(2.4, 14 / zz));
+        const s = light ? Math.max(1.1, Math.min(2.6, 15 / zz)) : Math.max(0.6, Math.min(2.4, 14 / zz));
         ctx.globalAlpha = a;
         ctx.fillRect(sx, sy, s, s);
       }
