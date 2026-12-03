@@ -107,10 +107,10 @@ p { margin: 0; text-wrap: pretty; }
 
 /* ---------- Layout ---------- */
 .container { width: 100%; max-width: calc(var(--max) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
-.section { padding: clamp(72px, 10vw, 128px) 0; }
+.section { padding: clamp(56px, 7vw, 88px) 0; }
 .section + .section { border-top: 1px solid var(--line); }
 .section.section-cta { border-top: 0; padding-top: 0; }
-.section-head { display: grid; gap: 14px; max-width: 680px; margin-bottom: clamp(36px, 5vw, 56px); }
+.section-head { display: grid; gap: 14px; max-width: 680px; margin-bottom: clamp(28px, 4vw, 44px); }
 .section-head--split { max-width: none; grid-template-columns: 1fr auto; align-items: end; }
 .label {
   display: inline-flex; align-items: center; gap: 10px;
@@ -121,7 +121,7 @@ p { margin: 0; text-wrap: pretty; }
 .h2 { font-size: clamp(32px, 4.4vw, 48px); }
 .lead { color: var(--muted); font-size: clamp(16px, 1.6vw, 18px); max-width: 60ch; }
 
-.page-hero { padding: clamp(140px, 18vw, 184px) 0 clamp(48px, 7vw, 80px); }
+.page-hero { padding: clamp(112px, 13vw, 144px) 0 clamp(36px, 5vw, 56px); }
 .page-hero h1 { font-size: clamp(42px, 6.4vw, 72px); letter-spacing: -0.035em; margin-top: 16px; }
 .page-hero .lead { margin-top: 20px; }
 
@@ -220,7 +220,7 @@ a:hover > .arrow-right, .row-link:hover .arrow-right { transform: translateX(4px
 }
 
 /* ---------- Home hero ---------- */
-.hero { padding: clamp(128px, 16vw, 168px) 0 clamp(64px, 8vw, 96px); }
+.hero { padding: clamp(112px, 13vw, 144px) 0 clamp(48px, 6vw, 72px); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(40px, 6vw, 80px); align-items: center; }
 .hero h1 { font-size: clamp(46px, 7vw, 84px); line-height: 1.02; letter-spacing: -0.04em; margin-top: 20px; }
 .hero h1 em { font-style: normal; color: var(--accent); }
@@ -368,7 +368,7 @@ a.card:hover .card-foot { color: var(--text); }
 .contact-aside { display: grid; gap: 12px; align-content: start; }
 
 /* ---------- Footer ---------- */
-.site-footer { border-top: 1px solid var(--line); padding: 56px 0 40px; margin-top: clamp(40px, 6vw, 80px); }
+.site-footer { border-top: 1px solid var(--line); padding: 48px 0 32px; }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 0.6fr)); gap: 40px; }
 .footer-grid p { color: var(--muted); max-width: 40ch; margin-top: 14px; font-size: 15px; }
 .footer-title { font-family: var(--font-mono); font-size: 12px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 14px; }
@@ -530,7 +530,7 @@ html[data-theme="light"] .only-dark { display: none !important; }
 .card:hover::after { opacity: 1; }
 
 /* Closing section */
-.closing { position: relative; overflow: hidden; padding: clamp(96px, 14vw, 168px) 0 clamp(140px, 18vw, 220px); text-align: center; border-top: 1px solid var(--line); }
+.closing { position: relative; overflow: hidden; padding: clamp(72px, 10vw, 120px) 0 clamp(88px, 11vw, 140px); text-align: center; border-top: 1px solid var(--line); }
 .closing h2 { font-size: clamp(38px, 6.2vw, 76px); letter-spacing: -0.04em; line-height: 1.04; max-width: 15ch; margin: 18px auto 0; }
 .closing h2 .muted { color: var(--faint); }
 .closing p { color: var(--muted); margin: 22px auto 0; max-width: 48ch; font-size: 17px; }
@@ -572,7 +572,8 @@ html[data-theme="light"] .only-dark { display: none !important; }
     animation: reveal linear both;
     animation-timing-function: cubic-bezier(0.29, 0.46, 0.3, 1);
     animation-timeline: view();
-    animation-range: entry calc(var(--i, 0) * 5%) entry calc(80% + var(--i, 0) * 5%);
+    /* Fixed scroll distance, so tall blocks finish revealing as soon as they enter */
+    animation-range: entry calc(var(--i, 0) * 18px) entry calc(150px + var(--i, 0) * 18px);
   }
   @keyframes reveal { from { opacity: 0; transform: translateY(22px); } 25% { opacity: 0.7; transform: translateY(9px); } to { opacity: 1; transform: none; } }
 
@@ -620,3 +621,7 @@ html[data-theme="light"] .only-dark { display: none !important; }
 .skill-card li + li { color: var(--muted); }
 .section-head > .btn { justify-self: start; width: max-content; }
 .project-list + .group { margin-top: 64px; }
+
+/* Split layouts: keep the heading beside long content instead of leaving an empty column */
+@media (min-width: 861px) { .split > .section-head { position: sticky; top: 104px; } }
+.split .section-head { margin-bottom: 0; }

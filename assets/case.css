@@ -5,7 +5,7 @@
    ========================================================================== */
 
 /* ---------- Hero ---------- */
-.case-top { padding: clamp(128px, 15vw, 164px) 0 clamp(40px, 5vw, 56px); }
+.case-top { padding: clamp(108px, 12vw, 136px) 0 clamp(32px, 4vw, 44px); }
 .back-link { display: flex; width: max-content; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; font-weight: 600; transition: color var(--fast) var(--ease); }
 .back-link:hover { color: var(--text); }
 .case-top .label { margin-top: 28px; }
@@ -33,9 +33,9 @@
 .case-nav a[aria-current="true"] { background: var(--surface-2); color: var(--text); }
 .case-nav a[aria-current="true"] span { color: var(--accent-ink); }
 
-.case-section { padding: clamp(72px, 9vw, 112px) 0; scroll-margin-top: 120px; }
+.case-section { padding: clamp(52px, 6.5vw, 84px) 0; scroll-margin-top: 120px; }
 .case-section + .case-section { border-top: 1px solid var(--line); }
-.case-section .section-head { margin-bottom: clamp(28px, 4vw, 44px); }
+.case-section .section-head { margin-bottom: clamp(24px, 3vw, 36px); }
 
 /* ---------- Overview ---------- */
 .overview { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
@@ -51,7 +51,7 @@
 .arch-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 16px; border-bottom: 1px solid var(--line); }
 .arch-toolbar .icon-btn { display: inline-flex; align-items: center; gap: 6px; width: auto; padding: 0 12px; font-family: var(--font-sans); font-size: 13px; }
 .arch-toolbar .icon-btn svg { width: 14px; height: 14px; }
-.arch-stage { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 22px; padding: 34px 26px; }
+.arch-stage { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 22px; padding: 28px 26px; }
 .arch-node {
   position: relative; display: grid; justify-items: center; gap: 10px; padding: 18px 10px 16px;
   border: 1px solid var(--line-strong); border-radius: 14px; background: var(--bg-raised); color: var(--text);
@@ -72,7 +72,7 @@
 .arch-node.is-active .node-icon { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
 .arch-node.sweep { --entry: 270deg; }
 .arch-pulse { position: absolute; left: 0; top: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px 2px color-mix(in srgb, var(--accent) 70%, transparent); pointer-events: none; z-index: 2; opacity: 0; transition: transform 650ms cubic-bezier(0.65, 0, 0.35, 1), opacity 300ms var(--ease); }
-.arch-info { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px 40px; padding: 24px 26px 26px; border-top: 1px solid var(--line); min-height: 172px; }
+.arch-info { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px 40px; padding: 22px 26px 24px; border-top: 1px solid var(--line); min-height: 150px; }
 .arch-info .arch-label { font-family: var(--font-mono); font-size: 12px; color: var(--accent-ink); }
 .arch-info h3 { font-size: 21px; letter-spacing: -0.015em; margin: 6px 0 8px; }
 .arch-info p { color: var(--muted); font-size: 15px; }
@@ -93,7 +93,7 @@
 .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; counter-reset: note; }
 .notes li { position: relative; padding: 16px 18px 16px 52px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); font-size: 15px; counter-increment: note; }
 .notes li::before { content: counter(note, decimal-leading-zero); position: absolute; left: 18px; top: 17px; font-family: var(--font-mono); font-size: 12px; color: var(--accent-ink); }
-.evolution { margin-top: clamp(40px, 6vw, 64px); }
+.evolution { margin-top: clamp(32px, 4vw, 48px); }
 .evolution h3 { font-size: 22px; letter-spacing: -0.015em; }
 .evolution > p { color: var(--muted); margin-top: 8px; max-width: 64ch; }
 .evo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
@@ -126,7 +126,7 @@ html[data-theme="light"] .term { background: #2b1c14; border-color: transparent;
 @media (max-width: 860px) { .build { grid-template-columns: 1fr; } .term { position: relative; top: 0; } }
 
 /* EKS: decisions and evidence */
-.sub-head { margin-top: clamp(48px, 6vw, 72px); }
+.sub-head { margin-top: clamp(36px, 4.5vw, 56px); }
 .sub-head h3 { font-size: 22px; letter-spacing: -0.015em; }
 .sub-head p { color: var(--muted); margin-top: 8px; }
 .decisions { display: grid; gap: 10px; margin-top: 20px; }

@@ -34,8 +34,8 @@ body[data-page="home"] .backdrop { display: none; }
 body[data-page="home"] { background: radial-gradient(1200px 700px at 70% -10%, color-mix(in srgb, var(--signal) 7%, transparent), transparent 70%), var(--bg); background-attachment: fixed; }
 
 /* ---------- Hero ---------- */
-.hero--home { padding-bottom: clamp(56px, 7vw, 88px); }
-.hero--home { padding-top: clamp(120px, 14vw, 150px); }
+.hero--home { padding-bottom: clamp(40px, 5vw, 64px); }
+.hero--home { padding-top: clamp(108px, 12vw, 136px); }
 .hero-sub { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px clamp(32px, 6vw, 96px); align-items: end; margin-top: 28px; }
 .hero-sub .lead { margin-top: 0; }
 .hero-actions .btn-row { margin-top: 0; }
