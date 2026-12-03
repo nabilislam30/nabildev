@@ -156,6 +156,7 @@ const makeOgSvg = ({ type, lines, tech }) => {
 
 const featureCss = '<link rel="stylesheet" href="/assets/features.css?v=20260820-01">';
 const uiFixCss = '<link rel="stylesheet" href="/assets/ui-fixes-20260826.css">';
+const legacyLightCss = '<link rel="stylesheet" href="/assets/legacy-light.css?v=20261203">';
 const featureJs = '<script src="/assets/features.js?v=20260820-01" defer></script>';
 let ogCount = 0;
 
@@ -171,6 +172,9 @@ for (const file of htmlFiles) {
   }
   if (legacy && !html.includes('/assets/ui-fixes-20260826.css')) {
     html = html.replace('</head>', `${uiFixCss}\n</head>`);
+  }
+  if (legacy && !html.includes('/assets/legacy-light.css')) {
+    html = html.replace('</head>', `${legacyLightCss}\n</head>`);
   }
   if (legacy && !html.includes('/assets/features.js')) {
     html = html.replace('</body>', `${featureJs}\n</body>`);

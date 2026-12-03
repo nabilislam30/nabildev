@@ -1,0 +1,26 @@
+/* Light theme (sand & rust) for the older case-study and article pages.
+   Loaded after their own styles so it wins; dark mode is untouched. */
+html[data-theme="light"] {
+  --bg: #f8f0e6; --bg-2: #fffaf4; --panel: #fffaf4; --panel-2: #efe3d4;
+  --text: #2b1c14; --muted: #66534a; --muted-2: #95847a;
+  --line: rgba(43, 28, 20, 0.12); --line-strong: rgba(43, 28, 20, 0.22);
+  --orange: #c2511d; --orange-2: #a64416; --green: #2f7064; --blue: #8a7466;
+  --shadow: 0 20px 55px rgba(43, 28, 20, 0.1);
+}
+html[data-theme="light"] .card { background: linear-gradient(180deg, #fffaf4, #fbf4ea); box-shadow: 0 14px 36px rgba(43, 28, 20, 0.07); }
+html[data-theme="light"] .card:hover { box-shadow: 0 16px 40px rgba(43, 28, 20, 0.1); }
+html[data-theme="light"] .btn-primary,
+html[data-theme="light"] .nav-links .nav-cta,
+html[data-theme="light"] .nav-links .nav-cta:hover { color: #ffffff; }
+html[data-theme="light"] .nav { background: rgba(255, 250, 244, 0.92); }
+html[data-theme="light"] .page-hero,
+html[data-theme="light"] .case-hero { background: linear-gradient(110deg, #f8f0e6, #efe3d4); }
+html[data-theme="light"] .case-section.alt { background: #efe3d4; }
+html[data-theme="light"] .architecture-lab { background: linear-gradient(180deg, #fbf4ea, #efe3d4); }
+html[data-theme="light"] .arch-node { background: #fffaf4; color: #2b1c14; border-color: rgba(43, 28, 20, 0.2); }
+html[data-theme="light"] .arch-tooltip { background: #fffaf4; color: #66534a; border-color: rgba(43, 28, 20, 0.14); }
+html[data-theme="light"] .footer,
+html[data-theme="light"] .journey-section { background: #2b1c14; color: #f8f0e6; }
+html[data-theme="light"] .project-terminal,
+html[data-theme="light"] .project-snippet { background: #2b1c14; border-color: rgba(43, 28, 20, 0.25); }
+html[data-theme="light"] .article-list code { color: #a64416; }
